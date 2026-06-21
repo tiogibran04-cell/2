@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Capturing & Bubbling Elegan</title>
+    <style>
+        /* CSS untuk tampilan elegan dan berkelas */
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --text-light: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .header-title {
+            color: var(--gold);
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Styling untuk Nested Elements (Form > Div > P) */
+        form, div, p {
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            cursor: pointer;
+        }
+
+        /* Styling spesifik tiap elemen agar terlihat bersarang */
+        form {
+            background-color: rgba(255, 255, 255, 0.02);
+            width: 400px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        div {
+            background-color: rgba(255, 255, 255, 0.05);
+            margin-top: 15px;
+        }
+
+        p {
+            background-color: rgba(255, 255, 255, 0.08);
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        /* Class untuk mereset tampilan (opsional/tambahan estetika) */
+        .instruction {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header-title">Fase Event Handler</h1>
+
+    <form id="elemenForm">
+        FORM
+        <div id="elemenDiv">
+            DIV
+            <p id="elemenP">P (Klik di sini!)</p>
+        </div>
+    </form>
+
+    <p class="instruction">Klik pada teks "P" untuk melihat urutan Capturing dan Bubbling.</p>
+
+    <script>
+        // --- DEKLARASI & INISIALISASI ---
+        
+        // Memilih semua elemen form, div, dan p di dalam dokumen
+        const elemenList = document.querySelectorAll('form, div, p'); // const, block scope
+
+        // --- FUNGSI JAVASCRIPT: EVENT LISTENER ---
+        
+        // Melakukan looping ke setiap elemen yang dipilih
+        elemenList.forEach(function(elemen) { // deklarasi fungsi callback, block scope
+
+            // 1. EVENT CAPTURING
+            // Parameter ketiga {capture: true} menandakan event berjalan dari luar ke dalam (Top-Down)
+            elemen.addEventListener('click', function(e) { 
+                // Mengambil nama tag elemen saat ini (form, div, atau p)
+                const namaTag = this.tagName.toLowerCase(); // const, block scope
+                
+                // Menampilkan alert capturing
+                alert(`capturing: ${namaTag}`);
+                
+                // Mengubah warna background menjadi merah menggunakan e.currentTarget
+                // e.currentTarget merujuk pada elemen yang sedang menjalankan event listener ini
+                e.currentTarget.style.background = 'red';
+                e.currentTarget.style.color = 'white'; // Menyesuaikan warna teks agar tetap terbaca
+                
+            }, { capture: true });
+
+            // 2. EVENT BUBBLING
+            // Parameter ketiga tidak diisi atau {capture: false} menandakan event berjalan dari dalam ke luar (Bottom-Up)
+            elemen.addEventListener('click', function(e) { 
+                // Mengambil nama tag elemen saat ini
+                const namaTag = this.tagName.toLowerCase(); // const, block scope
+                
+                // Menampilkan alert bubbling
+                alert(`bubbling: ${namaTag}`);
+                
+                // Mengubah warna background menjadi kuning menggunakan e.currentTarget
+                e.currentTarget.style.background = 'yellow';
+                e.currentTarget.style.color = 'black'; // Mengubah teks menjadi hitam agar kontras dengan kuning
+                
+            }, false); // false adalah nilai default untuk bubbling
+
+        });
+    </script>
+</body>
+</html>
